@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/all.min.css">
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+    <!-- ===== Start Navbar ===== -->
+    <nav class="navbar navbar-expand-lg bg-white border-bottom py-2">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center gap-3 m-0" href="#">
+                <div class="brand-icon d-flex align-items-center justify-content-center rounded-circle text-white">
+                    <i class="fa-solid fa-utensils"></i>
+                </div>
+                <div>
+                    <span class="d-block fw-bold fs-5 text-dark lh-1">What's For Dinner</span>
+                    <small class="d-block text-secondary subtitle-text">Your daily meal inspiration</small>
+                </div>
+            </a>
+
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarTogglerDemo01" aria-controls="navbarTogglerDemo01" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars open-icon"></i>
+                <i class="fa-solid fa-xmark close-icon"></i>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-end" id="navbarTogglerDemo01">
+                <ul class="navbar-nav flex-row align-items-center gap-4 mt-2 mt-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link p-0 nav-icon-link" href="#" aria-label="Saved Recipes">
+                            <i class="fa-solid fa-bookmark"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link p-0 nav-icon-link" href="#" aria-label="Recent">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link p-0 nav-icon-link" href="#" aria-label="Settings">
+                            <i class="fa-solid fa-gear"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link p-0" href="#" aria-label="Profile">
+                            <img src="./images/madaaa.jpg" alt="Profile" class="rounded-circle profile-avatar">
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- * =========== end navbar ============= -->
+    <!-- *========== start main sction ==========  -->
+
+    <main class="container-fluid my-4 px-lg-4">
+        <div class="row g-0 bg-white rounded-4 overflow-hidden border shadow-sm">
+            <!-- Left Column -->
+            <div class="col-lg-5 position-relative recipe-image-wrapper">
+                <img id="mealImage" src="" alt="Recipe Image" class="w-100 h-100 object-fit-cover" />
+
+                <div
+                    class="position-absolute top-0 start-0 m-3 bg-white px-3 py-2 rounded-pill shadow-sm d-flex align-items-center gap-2 small">
+                    <i class="fa-solid fa-star text-warning"></i>
+                    <span id="mealRating" class="fw-bold"></span>
+                    <span id="mealReviews" class="text-secondary"></span>
+                </div>
+
+                <div
+                    class="position-absolute bottom-0 start-0 end-0 m-3 bg-white rounded-4 p-3 shadow-sm d-flex justify-content-around text-center">
+                    <div>
+                        <i class="fa-regular fa-clock meta-icon"></i>
+                        <div class="small text-secondary">Prep Time</div>
+                        <div id="prepTime" class="fw-bold small"></div>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-fire-flame-curved text-danger"></i>
+                        <div class="small text-secondary">Cook Time</div>
+                        <div id="cookTime" class="fw-bold small"></div>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-user-group text-primary"></i>
+                        <div class="small text-secondary">Servings</div>
+                        <div id="mealServings" class="fw-bold small"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="col-lg-7 p-4 d-flex flex-column justify-content-between">
+                <div id="recipeSwapArea">
+                    <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                        <div class="d-flex gap-2">
+                            <span id="mealDifficulty" class="badge rounded-pill px-3 py-2 badge-easy"></span>
+                            <span id="mealCuisine" class="badge rounded-pill px-3 py-2 badge-cuisine"></span>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="button" id="bookmarkBtn"
+                                class="btn border-0 rounded-3 d-inline-flex align-items-center justify-content-center soft-action-btn"
+                                title="Save Recipe">
+                                <i class="fa-solid fa-bookmark"></i>
+                            </button>
+                            <button type="button" id="shareBtn"
+                                class="btn border-0 rounded-3 d-inline-flex align-items-center justify-content-center soft-action-btn"
+                                title="Share Recipe">
+                                <i class="fa-solid fa-share-nodes"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <h2 id="mealTitle" class="fw-bold mb-1"></h2>
+                    <p id="mealDescription" class="text-secondary mb-3"></p>
+
+                    <!-- Extended Preparation Time Alert -->
+                    <div id="prepAlert" class="rounded-3 p-3 d-none align-items-center gap-3 mb-4 prep-alert-box">
+                        <i class="fa-solid fa-triangle-exclamation text-danger fs-4"></i>
+                        <div>
+                            <div class="fw-bold">Extended Preparation Time</div>
+                            <div class="small text-danger">This recipe requires more than 45 minutes to prepare. Plan
+                                accordingly!</div>
+                        </div>
+                    </div>
+
+                
+                    <ul id="mealTabs" class="nav nav-underline custom-tabs justify-content-center mb-4 border-bottom">
+                        <li class="nav-item">
+                            <a class="nav-link fw-semibold active" aria-current="page" href="#" data-tab="ingredients">
+                                <i class="fa-solid fa-list-ul me-1"></i> Ingredients
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-semibold" href="#" data-tab="instructions">
+                                <i class="fa-solid fa-book-open me-1"></i> Instructions
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-semibold" href="#" data-tab="nutrition">
+                                <i class="fa-solid fa-heart-pulse me-1"></i> Nutrition
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-semibold" href="#" data-tab="tips">
+                                <i class="fa-regular fa-lightbulb me-1"></i> Chef's Tips
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div id="tabContent" class="p-3 rounded-4 border overflow-y-auto mb-4 tab-content-box"></div>
+                </div>
+
+                <button type="button" id="tryAnotherBtn"
+                    class="btn border-0 rounded-3 text-white fw-bold px-4 py-2 align-self-start btn-try-recipe">
+                    <i class="fa-solid fa-arrows-rotate me-2"></i> Try Another Recipe
+                </button>
+            </div>
+        </div>
+    </main>
+    <!--* ===== End main section ===== -->
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/script.js"></script>
+</body>
+
+</html>
